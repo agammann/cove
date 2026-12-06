@@ -19,7 +19,7 @@ Both builds use `dist`. Stop the running server before switching builds, then re
 
 ## Set up the PostgreSQL app
 
-Install Git, Node.js 24, pnpm 11.19.0, and Docker with Compose and a running Linux container engine. Use `node --version`, `pnpm --version`, and `docker compose version` to check your tools. Ports 4317, 55439, 1025, and 8025 must be available.
+For the current main checkout, install Git, Node.js 24.x or 26.x, pnpm 11.19.0, and Docker with Compose and a running Linux container engine. The published v2.0.0 source archive retains its Node.js 24 instructions. Use `node --version`, `pnpm --version`, and `docker compose version` to check your tools. Ports 4317, 55439, 1025, and 8025 must be available.
 
 The following commands are **only for a fresh installation**. Before running them, identify all existing Cove hosts, projects, volume mappings, backups and independent security ledgers. Stop potential writers and storage changes. If an existing database may contain data, preserve it and follow a separately reviewed migration plan; do not initialize a replacement. Unset inherited `DATABASE_URL`, `POSTGRES_PASSWORD`, `COVE_DOMAIN`, `COVE_PG18_FRESH_INSTALL` and all `DOCKER_*`, `COMPOSE_*` and `PG*` variables throughout the setup, and remove Docker, Compose and PostgreSQL selectors from `.env`. Do not use automatic Compose overrides. These rules prevent a later command from selecting a different host or database after the helper exits.
 
@@ -108,7 +108,7 @@ The browser suite expects the local app on port 4317 and Mailpit on port 8025. I
 
 ## Build and check Sites
 
-With Node.js 24, pnpm 11.19.0, and repository dependencies installed, these checks do not require PostgreSQL:
+With Node.js 24.x or 26.x, pnpm 11.19.0, and repository dependencies installed, these checks do not require PostgreSQL:
 
 ```sh
 pnpm lint

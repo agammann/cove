@@ -2,6 +2,7 @@
 
 - 2026-09-08: Empty workspace verified; source lives in outputs/cove. Preserve the supplied brief; implement independently.
 - Use Node 24, React/Vite, Fastify, PostgreSQL, Drizzle, Zod and the official MCP SDK. One API serves the built web application and MCP on the same origin.
+- 2026-12-05: Keep Node 24 source support, add Node 26 source support, and build the main branch container on Node 26. The v2.0.0 source archive retains its Node 24 instructions.
 - Better Auth and its maintained MCP/OAuth provider own authentication, passwords, recovery, protocol cryptography, discovery, PKCE and tokens. Cove independently enforces its account, connection and project grants on every operation.
 - Browser and MCP routes share one domain service. PostgreSQL row locks serialize context writes and handoff publication. No model calls, automatic source fetching, or execution tools.
 - No demo authentication is required. Local tests create explicitly labeled real test accounts in a disposable database. Production must reject all demo settings.
