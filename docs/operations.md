@@ -4,7 +4,7 @@ These procedures apply to an independently operated Fastify/PostgreSQL installat
 
 ## Supported initial topology
 
-One small Linux host with Docker Compose, one Node 24 API container, one PostgreSQL 18 database for a confirmed fresh installation, and Caddy terminating HTTPS. Existing PostgreSQL 17 installations need a separately reviewed migration, not a tag change. Budget at least 2 vCPU, 4 GiB RAM and 20 GiB persistent disk for an early-access installation with modest concurrency. These are starting assumptions, not load-test results. Use an external authenticated SMTP service and encrypted off-host backups. Do not expose PostgreSQL to the public network.
+One small Linux host with Docker Compose, one Node 26 API container from the current main checkout, one PostgreSQL 18 database for a confirmed fresh installation, and Caddy terminating HTTPS. The published v2.0.0 source archive uses Node 24. Existing PostgreSQL 17 installations need a separately reviewed migration, not a tag change. Budget at least 2 vCPU, 4 GiB RAM and 20 GiB persistent disk for an early-access installation with modest concurrency. These are starting assumptions, not load-test results. Use an external authenticated SMTP service and encrypted off-host backups. Do not expose PostgreSQL to the public network.
 
 `compose.yaml` is local-only. `compose.production.yaml` is a separate configuration, not an overlay; never combine them accidentally. No service purchase, domain change, public tunnel, or deployment is included in repository publication.
 

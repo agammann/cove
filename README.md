@@ -55,7 +55,7 @@ The installed Cove plugin uses the managed `/mcp` route. Custom OAuth clients us
 
 The repository contains two distributions sharing the React frontend. The hosted edition uses a Worker, D1, and ChatGPT sign in. The original local distribution uses Fastify, PostgreSQL, and email/password accounts. Their accounts and data are separate.
 
-Local prerequisites are Node.js 24, pnpm 11.19.0, Git, and Docker with Compose. Follow the [setup guide](docs/development.md) for complete commands, email verification, testing, and troubleshooting. **`pnpm build` builds Sites; `pnpm build:local` builds the local server.**
+For the current main checkout, local prerequisites are Node.js 24.x or 26.x, pnpm 11.19.0, Git, and Docker with Compose. The published v2.0.0 source archive retains its Node.js 24 instructions. Follow the [setup guide](docs/development.md) for complete commands, email verification, testing, and troubleshooting. **`pnpm build` builds Sites; `pnpm build:local` builds the local server.**
 
 | Path | Responsibility |
 | --- | --- |
