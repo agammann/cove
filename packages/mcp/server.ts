@@ -51,7 +51,7 @@ export function makeServer(
   actor: Actor | (() => Promise<Actor>),
 ) {
   const server = new McpServer(
-    { name: "cove", version: "2.0.0" },
+    { name: "cove", version: "2.0.1" },
     {
       // The current update schema permits at most 16,415 keys/array elements.
       // Keep every valid shape; the existing 64 KiB context/128 KiB HTTP caps remain.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.1
+
+Show a read-only example of project notes and the resulting handoff before sign-in. This source release also supports Node.js 26 alongside 24 and uses Node.js 26 in the container. The fresh-only PostgreSQL 18 requirement remains in effect.
+
 ## 2.0.0
 
 - Deliver the existing guarded, fresh-only PostgreSQL 18 installation and generated-credential/selector safeguards accumulated since 1.0.2. This is an operational compatibility break: preserve PostgreSQL 17 installations and prepare a separately reviewed migration rather than initializing a replacement. API, handoff and JSON schema 1 remain compatible.
