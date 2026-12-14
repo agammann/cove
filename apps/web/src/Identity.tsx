@@ -90,7 +90,7 @@ export function NewLanding() {
               Create your workspace <ArrowRight size={20} />
             </Link>
             <a className="home-text-link" href="#how-it-works">
-              See how it works <ArrowRight size={18} />
+              See a sample handoff <ArrowRight size={18} />
             </a>
           </div>
         </section>
@@ -103,27 +103,26 @@ export function NewLanding() {
           </h2>
           <article
             className="sample-project"
-            aria-label="Illustrative project example"
+            aria-label="Before and after a handoff"
           >
-            <small>Example project</small>
+            <small>Fictional project · Read-only</small>
             <div className="sample-body">
               <h3>
                 <FileText />
                 Research notebook
               </h3>
-              <div className="sample-tabs">
-                <span>Overview</span>
-                <span>History</span>
-                <span>Handoffs</span>
-              </div>
-              <h4>Goal</h4>
-              <p>Turn research into a clear project brief.</p>
-              <h4>Next steps</h4>
+              <h4>Before · Project notes</h4>
               <p>
-                Review sources
-                <br />
-                Write the first draft
+                Library garden brief due Friday. Use the site survey. We picked
+                native plants. Still waiting on the nursery quote.
               </p>
+              <h4>After · Handoff to the next assistant</h4>
+              <p>
+                Draft Friday’s library garden brief using the site survey. Keep
+                the native plant selection. Leave costs open until the nursery
+                quote arrives, then add a budget table.
+              </p>
+              <p>Sign in to save projects and create your own handoffs.</p>
             </div>
           </article>
         </div>

@@ -10,6 +10,8 @@ Cove keeps your project's goals, decisions, sources, progress, and next steps in
 
 ## Start with the website
 
+Choose **See a sample handoff** on the home page to compare fictional project notes with the instructions for the next assistant. This read-only example is available while signed out.
+
 1. Open Cove and sign in with ChatGPT.
 2. Choose **New project** and give your project a name.
 3. Record your goal, current state, and next steps, then choose **Save context**.
