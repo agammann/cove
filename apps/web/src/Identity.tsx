@@ -91,6 +91,11 @@ function SampleHandoff() {
       <p role="status">
         {message || "Try it in a new conversation. No Cove account needed."}
       </p>
+      <p>
+        <strong>Look for a reply like this</strong> “I’ll keep the native
+        plants in Friday’s brief and leave costs open until the nursery
+        quote arrives. Can you share the site survey?”
+      </p>
     </>
   );
 }
