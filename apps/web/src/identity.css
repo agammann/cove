@@ -387,6 +387,7 @@ select:focus {
   letter-spacing: -0.055em;
 }
 .sample-project {
+  scroll-margin-top: 24px;
   border: 1px solid #dbe1e8;
   border-radius: 14px;
   box-shadow: 0 15px 45px #0b273511;
@@ -436,8 +437,8 @@ select:focus {
   color: #45576e;
 }
 .sample-body p:last-child {
-  margin: 0;
-  line-height: 1.9;
+  margin: 10px 0 0;
+  line-height: 1.5;
 }
 .workflow-rows article {
   display: grid;

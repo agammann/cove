@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowRight, Waves, FileText } from "lucide-react";
-import { ErrorBox, post } from "./lib.js";
+import { copy, ErrorBox, post } from "./lib.js";
 export function Brand() {
   return (
     <span className="brand-lockup">
@@ -57,6 +57,44 @@ export function SitesSignIn() {
     </main>
   );
 }
+const sampleHandoff =
+  "Draft Friday’s library garden brief using the site survey. Keep the native plant selection. Leave costs open until the nursery quote arrives, then add a budget table.";
+
+function SampleHandoff() {
+  const text = useRef<HTMLParagraphElement>(null);
+  const [message, setMessage] = useState("");
+
+  async function copySample() {
+    try {
+      await copy(sampleHandoff);
+      setMessage("Copied. Paste it into a new conversation.");
+    } catch {
+      if (text.current) {
+        text.current.focus();
+        window.getSelection()?.selectAllChildren(text.current);
+      }
+      setMessage(
+        "Automatic copy failed. Use your device’s Copy command on the handoff above.",
+      );
+    }
+  }
+
+  return (
+    <>
+      <h4>After · Handoff to the next assistant</h4>
+      <p ref={text} tabIndex={-1}>
+        {sampleHandoff}
+      </p>
+      <button type="button" onClick={copySample}>
+        Copy sample handoff
+      </button>
+      <p role="status">
+        {message || "Try it in a new conversation. No Cove account needed."}
+      </p>
+    </>
+  );
+}
+
 export function NewLanding() {
   return (
     <main className="cove-home">
@@ -89,8 +127,8 @@ export function NewLanding() {
             <Link className="button" to="/sign-up">
               Create your workspace <ArrowRight size={20} />
             </Link>
-            <a className="home-text-link" href="#how-it-works">
-              See a sample handoff <ArrowRight size={18} />
+            <a className="home-text-link" href="#sample-handoff">
+              Try a sample handoff <ArrowRight size={18} />
             </a>
           </div>
         </section>
@@ -102,6 +140,8 @@ export function NewLanding() {
             <br />A clear next move.
           </h2>
           <article
+            id="sample-handoff"
+            tabIndex={-1}
             className="sample-project"
             aria-label="Before and after a handoff"
           >
@@ -116,13 +156,7 @@ export function NewLanding() {
                 Library garden brief due Friday. Use the site survey. We picked
                 native plants. Still waiting on the nursery quote.
               </p>
-              <h4>After · Handoff to the next assistant</h4>
-              <p>
-                Draft Friday’s library garden brief using the site survey. Keep
-                the native plant selection. Leave costs open until the nursery
-                quote arrives, then add a budget table.
-              </p>
-              <p>Sign in to save projects and create your own handoffs.</p>
+              <SampleHandoff />
             </div>
           </article>
         </div>
