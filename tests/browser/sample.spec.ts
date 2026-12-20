@@ -11,8 +11,13 @@ test("visitors can copy the fictional handoff or use the selected text", async (
     name: "Before and after a handoff",
   });
   await expect(sample).toBeInViewport();
+  const notes = sample.getByText(/^Library garden brief/);
+  await expect(notes).toContainText("Still waiting on the nursery quote.");
+  const budget = /Leave costs open until (it|the nursery quote) arrives, then add a budget table/;
+  await expect(notes).toContainText(budget);
   const handoff = await sample.getByText(/^Draft Friday/).innerText();
   expect(handoff).toMatch(/native plant selection.*Leave costs open/);
+  expect(handoff).toMatch(budget);
   const copy = sample.getByRole("button", { name: "Copy sample handoff" });
   await copy.click();
   await expect(sample.getByRole("status")).toContainText("Copied");

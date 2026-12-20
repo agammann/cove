@@ -159,7 +159,8 @@ export function NewLanding() {
               <h4>Before · Project notes</h4>
               <p>
                 Library garden brief due Friday. Use the site survey. We picked
-                native plants. Still waiting on the nursery quote.
+                native plants. Still waiting on the nursery quote. Leave costs
+                open until it arrives, then add a budget table.
               </p>
               <SampleHandoff />
             </div>
