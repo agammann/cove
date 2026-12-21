@@ -23,7 +23,11 @@ For the current main checkout, install Git, Node.js 24.x or 26.x, pnpm 11.19.0, 
 
 The following commands are **only for a fresh installation**. Before running them, identify all existing Cove hosts, projects, volume mappings, backups and independent security ledgers. Stop potential writers and storage changes. If an existing database may contain data, preserve it and follow a separately reviewed migration plan; do not initialize a replacement. Unset inherited `DATABASE_URL`, `POSTGRES_PASSWORD`, `COVE_DOMAIN`, `COVE_PG18_FRESH_INSTALL` and all `DOCKER_*`, `COMPOSE_*` and `PG*` variables throughout the setup, and remove Docker, Compose and PostgreSQL selectors from `.env`. Do not use automatic Compose overrides. These rules prevent a later command from selecting a different host or database after the helper exits.
 
-For a verified source ZIP, open a terminal in the extracted `cove-2.0.2` directory and skip the first two commands. To work from Git, run the full sequence.
+For a ZIP install, download `cove_2.0.2_source.zip` and `SHA256SUMS` from [the v2.0.2 release](https://github.com/agammann/cove/releases/tag/v2.0.2). In the download directory, run `sha256sum -c SHA256SUMS` on Linux or `shasum -a 256 -c SHA256SUMS` on macOS. You can use `cove_2.0.2_source.zip.sha256` in place of `SHA256SUMS`. For PowerShell, see [source delivery](v1.md#source-release). Extract only after the checksum matches.
+
+**Before first initialization**, run `ls -l deploy/postgres18-*.sh` on Linux or macOS from the extracted `cove-2.0.2` directory. The container must be able to read both scripts. If extraction restricted read access (for example, `-rw-------`), run `chmod a+r deploy/postgres18-guard.sh deploy/postgres18-ready.sh` only on these two public files. Keep `.env` private. If initialization already failed, preserve both volumes and logs and do not retry the fresh command.
+
+From the extracted directory, start at `pnpm install --frozen-lockfile`. For a Git checkout, run the full sequence.
 
 ```sh
 git clone https://github.com/agammann/cove.git
@@ -92,13 +96,14 @@ $env:RATE_LIMIT = '10000'
 pnpm start
 ```
 
-In a POSIX shell, use `RATE_LIMIT=10000 pnpm start`. Keep this test server running. In a second terminal, from the repository root, run:
+In a POSIX shell, use `RATE_LIMIT=10000 pnpm start`. Keep this test server running. In a second terminal, run these checks from the project root in a checkout or an extracted ZIP.
 
 ```sh
 pnpm test:browser
-pnpm scan:secrets
 pnpm audit --audit-level=moderate
 ```
+
+**`pnpm scan:secrets` requires a Git checkout** because it uses `git ls-files`. The [ZIP checksum](#set-up-the-postgresql-app) verifies download integrity only. If you downloaded the ZIP, run the scan in a separate checkout of the matching tag. Do not initialize Git in the extracted directory. The maintainer script `scripts/package-release.mjs` requires a clean checkout.
 
 `pnpm test` includes PostgreSQL integration tests, so it needs a reachable database and permission to create disposable test databases. The default local development user has this permission. Those tests create uniquely named databases and remove only their own databases afterward.
 
