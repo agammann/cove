@@ -2,6 +2,10 @@
 
 [**Compare the garden notes with the handoff**](https://cove-context.alx21.chatgpt.site/#sample-handoff). The fictional example opens without signing in.
 
+**[Edit the garden handoff](https://project-demos.alx21.chatgpt.site/cove/)** · [Demo source](https://github.com/agammann/cove/blob/main/docs/try-it.html)
+
+Try the fictional notes in your browser without signing in or changing a project.
+
 > Draft Friday’s library garden brief using the site survey. Keep the native plant selection. Leave costs open until the nursery quote arrives, then add a budget table.
 
 Cove keeps your project's goals, decisions, sources, progress, and next steps in one private workspace. Save your context, create a handoff, and continue with another assistant without rebuilding the story from scratch.
