@@ -1,6 +1,8 @@
 # Cove
 
-**Your work, wherever your agents go.**
+[**Compare the garden notes with the handoff**](https://cove-context.alx21.chatgpt.site/#sample-handoff). Choose **See a sample handoff** to read this fictional example without signing in.
+
+> Draft Friday’s library garden brief using the site survey. Keep the native plant selection. Leave costs open until the nursery quote arrives, then add a budget table.
 
 Cove keeps your project's goals, decisions, sources, progress, and next steps in one private workspace. Save your context, create a handoff, and continue with another assistant without rebuilding the story from scratch.
 
@@ -9,8 +11,6 @@ Cove keeps your project's goals, decisions, sources, progress, and next steps in
 [Cove product v1 and source 2.0.1](docs/v1.md) define the supported website, installed Codex plugin, and PostgreSQL source-installation paths. Source 2.0.1 includes a breaking, fresh-only PostgreSQL 18 installation boundary; preserve existing PostgreSQL 17 data and use a separately reviewed migration. The seven-tool API and JSON export format remain version 1. [Versioned releases](https://github.com/agammann/cove/releases) include source and SHA256 checksums.
 
 ## Start with the website
-
-Choose **See a sample handoff** on the home page to compare fictional project notes with the instructions for the next assistant. This read-only example is available while signed out.
 
 1. Open Cove and sign in with ChatGPT.
 2. Choose **New project** and give your project a name.
