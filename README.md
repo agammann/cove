@@ -1,6 +1,6 @@
 # Cove
 
-[**Compare the garden notes with the handoff**](https://cove-context.alx21.chatgpt.site/#sample-handoff). Choose **See a sample handoff** to read this fictional example without signing in.
+[**Compare the garden notes with the handoff**](https://cove-context.alx21.chatgpt.site/#sample-handoff). The fictional example opens without signing in.
 
 > Draft Friday’s library garden brief using the site survey. Keep the native plant selection. Leave costs open until the nursery quote arrives, then add a budget table.
 
