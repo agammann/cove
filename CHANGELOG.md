@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.2
+
+- Direct links now scroll to the signed-out garden example after it loads. Copy the handoff and compare it with an example reply. If automatic copying fails, Cove selects the handoff for manual copying.
+- Open `docs/try-it.html` from the source ZIP to edit the next step, switch between concise and full previews, select the result, or reset the fictional example. Edits stay in the tab.
+- Update the production Compose image tag. The recovery build and smoke test now derive the tag from `package.json` and the test checks the version inside the image. PostgreSQL 18 initialization remains fresh-only. Preserve existing installations for a separately reviewed migration.
+
 ## 2.0.1
 
 Show a read-only example of project notes and the resulting handoff before sign-in. This source release also supports Node.js 26 alongside 24 and uses Node.js 26 in the container. The fresh-only PostgreSQL 18 requirement remains in effect.

@@ -101,6 +101,13 @@ function SampleHandoff() {
 }
 
 export function NewLanding() {
+  useEffect(() => {
+    // The browser can look for the fragment before React mounts the sample.
+    if (window.location.hash === "#sample-handoff") {
+      document.getElementById("sample-handoff")?.scrollIntoView();
+    }
+  }, []);
+
   return (
     <main className="cove-home">
       <div className="home-top">
