@@ -13,6 +13,7 @@ import {
   handoffInput,
   changes,
   formatHandoff,
+  previewText,
   type Context,
   type Snapshot,
 } from "../../packages/shared/context.js";
@@ -548,7 +549,7 @@ export class SitesService {
       rows.map((p) => ({
         ...p,
         archived: !!p.archived,
-        summary: p.summary?.slice(0, 300),
+        summary: previewText(p.summary, 300),
       })),
       offset,
       limit,

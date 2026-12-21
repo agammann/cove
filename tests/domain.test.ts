@@ -34,6 +34,36 @@ describe("bounded untrusted documents", () => {
     ).toBe(false);
     expect(contextSchema.safeParse({ ...c, admin: true }).success).toBe(false);
   });
+  it("keeps Unicode intact at the concise handoff boundary", () => {
+    const prefix = "x".repeat(599);
+    const snapshot = {
+      projectName: "Garden",
+      context: { ...emptyContext(), goal: prefix + "🌷 next" },
+      version: 1,
+      creator: "test",
+      createdAt: new Date().toISOString(),
+    };
+    expect(formatHandoff(snapshot, true)).toContain(prefix + "\n");
+    expect(formatHandoff(snapshot, true)).toContain("Goal shortened");
+    expect(formatHandoff(snapshot)).toContain("🌷 next");
+  });
+  it("links the IDs cited in notes to the corresponding sources", () => {
+    const id = randomUUID();
+    const context = contextSchema.parse({
+      ...emptyContext(),
+      notes: [{ id: randomUUID(), text: "Tulips", kind: "source-backed", sourceIds: [id] }],
+      sources: [
+        { id: randomUUID(), label: "Plan", location: "plan.txt" },
+        { id, label: "Survey", location: "survey.txt" },
+      ],
+    });
+    const s = { projectName: "Garden", context, version: 1, creator: "test", createdAt: "today" };
+    for (const concise of [true, false]) {
+      const text = formatHandoff(s, concise);
+      expect(text).toContain(`sources: ${id}`);
+      expect(text).toContain(`Survey: survey.txt [${id}]`);
+    }
+  });
   it("announces concise omissions and keeps full details", () => {
     const c = {
       ...emptyContext(),

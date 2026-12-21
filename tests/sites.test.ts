@@ -183,6 +183,14 @@ it("isolates accounts and enforces grants, revocation and private search on ever
     code: "CONNECTION_REVOKED",
   });
 });
+it("keeps search summaries intact at a Unicode boundary", async () => {
+  const prefix = "x".repeat(299);
+  await service.createProject(actor, {
+    name: "Garden",
+    context: { ...emptyContext(), summary: prefix + "🌷 next" },
+  });
+  expect((await service.search(actor, "Garden")).items[0].summary).toBe(prefix);
+});
 it("imports new private IDs and deletes account content and sessions", async () => {
   const p = await service.createProject(actor, {
     name: "Portable",

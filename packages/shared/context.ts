@@ -141,6 +141,9 @@ export type Snapshot = {
   creator: string;
   createdAt: string;
 };
+export function previewText(text: string, limit: number) {
+  return text.slice(0, limit).replace(/[\uD800-\uDBFF]$/, "");
+}
 export function formatHandoff(s: Snapshot, concise = false) {
   const rows = [
     `# ${s.projectName}`,
@@ -155,7 +158,7 @@ export function formatHandoff(s: Snapshot, concise = false) {
     rows.push("", `## ${labels[k]}`);
     if (typeof value === "string") {
       const max = concise ? 600 : value.length;
-      rows.push(value.slice(0, max) || "Not recorded.");
+      rows.push((concise ? previewText(value, max) : value) || "Not recorded.");
       if (value.length > max) omitted.push(`${labels[k]} shortened`);
     } else {
       const selected = concise ? value.slice(0, 3) : value;
@@ -163,7 +166,7 @@ export function formatHandoff(s: Snapshot, concise = false) {
         ...selected.map((x) =>
           "text" in x
             ? `- ${x.text} [${x.kind}${x.sourceIds.length ? `; sources: ${x.sourceIds.join(", ")}` : ""}]`
-            : `- ${x.label}: ${x.location}\n  ${x.description} (${x.availability}${x.version ? `; ${x.version}` : ""})`,
+            : `- ${x.label}: ${x.location} [${x.id}]\n  ${x.description} (${x.availability}${x.version ? `; ${x.version}` : ""})`,
         ),
       );
       if (!value.length) rows.push("Not recorded.");
