@@ -21,7 +21,7 @@ services:
       retries: 20
   api:
     build: .
-    image: cove:2.0.2
+    image: cove:2.0.3
     env_file: .env.production
     environment:
       NODE_ENV: production

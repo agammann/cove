@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.3
+
+- Concise handoffs and search previews keep emoji intact at the character limit. Handoffs show reference identifiers next to the sources cited in notes.
+
 ## 2.0.2
 
 - Direct links now scroll to the signed-out garden example after it loads. Copy the handoff and compare it with an example reply. If automatic copying fails, Cove selects the handoff for manual copying.
