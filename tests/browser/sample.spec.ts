@@ -79,3 +79,22 @@ test("the offline garden editor keeps changes in the current tab", async ({
     "true",
   );
 });
+
+test("the unresolved planting decision takes priority without losing the edited next step", async ({ page }) => {
+  await page.goto(pathToFileURL("docs/try-it.html").href);
+  const scenario = page.getByLabel("Fictional handoff scenario");
+  const editedStep = "Ask about the garden budget.";
+  await page.getByLabel("Edit the next step").fill(editedStep);
+  await scenario.selectOption("conflict");
+  await page.getByRole("button", { name: "Full" }).click();
+  await expect(page.locator("#text dt").first()).toHaveText("Recommended next action");
+  await expect(page.locator("#text dd").first()).toHaveText("Confirm the selected planting plan with the coordinator before committing to it.");
+  await expect(page.locator("#text dd").last()).toHaveText(editedStep);
+  await scenario.selectOption("missing");
+  await expect(page.locator("#text dd").first()).toHaveText("Ask the coordinator to confirm the planting selection before relying on it.");
+  await expect(page.locator("#text dd").last()).toHaveText(editedStep);
+  await scenario.selectOption("normal");
+  await expect(page.locator("#text dd").first()).toHaveText(editedStep);
+  await page.getByRole("button", { name: "Reset", exact: true }).click();
+  await expect(page.locator("#text")).toContainText("Keep the native plant selection.");
+});

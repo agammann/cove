@@ -190,12 +190,12 @@ function render() {
   if (full) {
     const list = document.createElement('dl');
     const fields = [
-      ['Recommended next action', highlight],
+      ['Recommended next action', scenario.warning || highlight],
       ['Goal', 'Draft the library garden brief by Friday.'],
       ['Current state', 'Still waiting on the nursery quote.'],
       ['Decisions', scenario.decision],
       ['Sources', 'Site survey'],
-      ['Next steps', action || 'Not recorded.']
+      ['Next steps', scenario.warning && action ? highlight : action || 'Not recorded.']
     ];
     for (const [name, value] of fields) {
       const term = document.createElement('dt');
