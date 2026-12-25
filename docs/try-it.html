@@ -128,6 +128,8 @@ footer a { color:var(--teal) }
   <div class="workspace">
     <section class="original">
       <div class="row"><h2>Original notes</h2><button id="reset">Reset</button></div>
+      <label for="scenario">Fictional handoff scenario</label>
+      <select id="scenario"><option value="normal">Original garden notes</option><option value="conflict">Conflicting planting notes</option><option value="missing">Missing planting decision</option></select>
       <p id="notes">Library garden brief due Friday. Use the site survey. We picked native plants. Still waiting on the nursery quote. <mark>Leave costs open until it arrives, then add a budget table.</mark></p>
       <div class="edit">
         <div class="row"><label for="step">Edit the next step</label><small id="count"></small></div>
@@ -164,10 +166,20 @@ let full = false;
 // adapts Cove's context labels and its first-next-step fallback, without
 // adding a fabricated revision, creator, source file or creation time.
 const opening = 'Draft Friday’s library garden brief using the site survey. Keep the native plant selection.';
+const scenarios = {
+  normal: {notes: 'Library garden brief due Friday. Use the site survey. We picked native plants. Still waiting on the nursery quote.', decision: 'Keep the native plant selection.', warning: ''},
+  conflict: {notes: 'Library garden brief due Friday. Use the site survey. One note says native plants; another says ornamental plants. The nursery quote is outstanding.', decision: 'Conflicting notes: native plants versus ornamental plants.', warning: 'Confirm the selected planting plan with the coordinator before committing to it.'},
+  missing: {notes: 'Library garden brief due Friday. Use the site survey. The planting decision was not recorded. The nursery quote is outstanding.', decision: 'Not recorded.', warning: 'Ask the coordinator to confirm the planting selection before relying on it.'}
+};
 const fallback = 'Review open questions and identify missing information before continuing.';
 function render() {
+  const scenario = scenarios[get('scenario').value];
   const action = step.value.trim();
   const original = action === step.defaultValue;
+  if (get('scenario').value === 'normal') {
+    const mark = document.createElement('mark'); mark.textContent = step.defaultValue;
+    get('notes').replaceChildren(scenario.notes + ' ', mark);
+  } else get('notes').textContent = scenario.notes;
   get('count').textContent = step.value.length + ' / ' + step.maxLength;
   get('short').setAttribute('aria-pressed', !full);
   get('full').setAttribute('aria-pressed', full);
@@ -181,7 +193,7 @@ function render() {
       ['Recommended next action', highlight],
       ['Goal', 'Draft the library garden brief by Friday.'],
       ['Current state', 'Still waiting on the nursery quote.'],
-      ['Decisions', 'Keep the native plant selection.'],
+      ['Decisions', scenario.decision],
       ['Sources', 'Site survey'],
       ['Next steps', action || 'Not recorded.']
     ];
@@ -194,9 +206,10 @@ function render() {
     }
     text.replaceChildren(list);
   } else {
-    text.replaceChildren(opening + ' ', highlight);
+    text.replaceChildren((scenario.warning ? 'Draft Friday’s library garden brief using the site survey. ' + scenario.warning : opening) + ' ', highlight);
   }
-  if (!action) statusLine.textContent = 'No next step recorded. Showing Cove’s default recommendation.';
+  if (scenario.warning) statusLine.textContent = scenario.warning;
+  else if (!action) statusLine.textContent = 'No next step recorded. Showing Cove’s default recommendation.';
   else if (!original) statusLine.textContent = 'Edited preview. The original notes are unchanged.';
   else statusLine.textContent = full ? 'Local preview of the populated fields only.' : 'Original sample for the next assistant.';
 }
@@ -208,10 +221,12 @@ get('select').onclick = () => {
   statusLine.textContent = 'Handoff selected. Use your device’s Copy command.';
 };
 function reset() {
+  get('scenario').value = 'normal';
   step.value = step.defaultValue;
   full = false;
   render();
 }
+get('scenario').onchange = render;
 step.oninput = render;
 get('reset').onclick = reset;
 reset();
