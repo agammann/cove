@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.4
+
+- See unresolved decisions first in the sample handoff and compare conflicting or missing decisions.
+
 ## 2.0.3
 
 - Concise handoffs and search previews keep emoji intact at the character limit. Handoffs show reference identifiers next to the sources cited in notes.
